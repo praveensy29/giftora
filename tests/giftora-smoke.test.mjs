@@ -15,8 +15,8 @@ test("core Giftora workspaces are present", () => {
 });
 
 test("gift box estimate includes all configured personalization charges", () => {
-  assert.match(html, /money\\(productTotal\\+box\\+pack\\+personalTotal\\)/);
-  assert.match(html, /productTotal\\+box\\+pack\\+personalTotal>budget/);
+  assert.match(html, /money\(productTotal\+box\+pack\+personalTotal\)/);
+  assert.match(html, /productTotal\+box\+pack\+personalTotal>budget/);
 });
 
 test("checkout warns that this is not a live payment or shipping integration", () => {
