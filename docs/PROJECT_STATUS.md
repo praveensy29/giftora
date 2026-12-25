@@ -20,7 +20,7 @@ The current demo is not a complete e-commerce application. It uses browser-local
 - [x] Publish the initial demo source.
 - [x] Document the current project limitations.
 - [x] Add contribution and security guidance.
-- [ ] Select and add an open-source license after the project owner confirms the intended reuse rights.
+- [x] Select and add the MIT open-source license.
 - [ ] Add screenshots and a clear setup guide.
 
 ### Phase 2 — Product and UX foundation
@@ -30,7 +30,7 @@ The current demo is not a complete e-commerce application. It uses browser-local
 - [ ] Define responsive accessibility and usability requirements.
 
 ### Phase 3 — Application architecture
-- [ ] Choose and document the frontend architecture.
+- [ ] Choose and document the production frontend architecture (the current demo remains a standalone HTML file).
 - [ ] Define backend, database, authentication, and storage boundaries.
 - [ ] Add environment-variable examples without real secrets.
 - [ ] Add automated tests and continuous integration.
