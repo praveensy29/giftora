@@ -1,0 +1,14 @@
+{
+  "name": "giftora",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Early-stage gifting discovery and custom gift-box project",
+  "scripts": {
+    "test": "node --test",
+    "check:syntax": "node scripts/check-inline-script.mjs",
+    "check": "npm run check:syntax && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
