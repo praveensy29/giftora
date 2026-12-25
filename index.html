@@ -1,0 +1,468 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giftora Product Manager Demo</title><style>
+:root{--ink:#28243d;--muted:#77748b;--bg:#f7f5fb;--line:#ece9f2;--purple:#7664dc}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px system-ui;color:var(--ink)}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:9px 13px;background:var(--purple);color:white;cursor:pointer;font-weight:650}.secondary{background:#f0eef8;color:#514b70}.danger{background:#fff0f1;color:#b63c56}.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{background:#29253f;color:white;padding:22px 15px}.brand{font-size:24px;font-weight:850}.brand span{color:#ff8eb3}.sub{font-size:10px;color:#bbb5ce;margin-bottom:25px}.nav button{display:block;width:100%;text-align:left;background:transparent;color:#ddd8eb;margin:4px 0}.nav button.active{background:#413a60;color:white}.main{padding:25px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.top h1{margin:3px 0;font-size:26px}.muted,small{color:var(--muted)}.demo{background:#fff1d9;color:#94621b;border-radius:25px;padding:7px 10px;font-size:11px;font-weight:750}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:15px}.stat strong{display:block;font-size:27px;margin:7px 0}.stat em{font-style:normal;color:#249b72;font-size:11px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.head h2{font-size:16px;margin:0}.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.toolbar input{flex:1;min-width:150px}input,select,textarea{border:1px solid var(--line);border-radius:9px;padding:9px;background:white;color:var(--ink)}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;color:var(--muted)}.tablewrap{overflow:auto}.pill{background:#edf8f3;color:#23815e;padding:4px 8px;border-radius:20px;font-size:10px}.low{background:#fff1df;color:#a7661b}.off{background:#f0eef3;color:#777}.section{display:none}.section.active{display:block}.prod{display:flex;align-items:center;gap:9px}.thumb{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#ffe1ed,#e8e2ff);display:grid;place-items:center;font-size:20px}.actions{display:flex;gap:5px}.small{padding:6px 9px;font-size:11px}.empty{text-align:center;padding:28px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%}.wide{grid-column:1/-1}.modalback{display:none;position:fixed;inset:0;background:#17132688;z-index:4;align-items:center;justify-content:center;padding:15px}.modalback.open{display:flex}.modal{background:white;border-radius:17px;padding:20px;width:min(700px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h2{margin:0}.close{background:#f0eef8;color:#514b70}.notice,.result{padding:12px;background:#f3f0ff;border-radius:11px;color:#5c5193;margin-bottom:12px}.result{margin-top:12px;background:#fbf9ff;border:1px dashed #d8d0f3}.toast{display:none;position:fixed;bottom:18px;right:18px;background:#29253f;color:white;padding:12px 16px;border-radius:10px}.hint{font-size:11px;color:var(--muted);margin-top:10px}@media(max-width:800px){.app{grid-template-columns:1fr}.side{padding:12px}.sub{display:inline;margin-left:8px}.nav{display:flex;overflow:auto;gap:4px;margin-top:10px}.nav button{white-space:nowrap;width:auto}.main{padding:15px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.grid2,.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+.choicegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.choicegrid label{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:500}.choicegrid input{width:auto;accent-color:var(--accent)}
+.gift-preview{display:grid;grid-template-columns:minmax(150px,1fr) minmax(150px,1fr);gap:16px;align-items:center}.gift-box-art{height:180px;position:relative;border-radius:12px;background:linear-gradient(145deg,#ffffff55,#00000012),var(--giftbox);border:1px solid #00000018;box-shadow:0 12px 22px #00000018;display:flex;align-items:center;justify-content:center;overflow:hidden}.gift-box-art:before{content:"";position:absolute;inset:0 0 auto;height:28px;background:#ffffff30;border-bottom:1px solid #00000012}.gift-box-lid{position:absolute;top:20px;left:8%;right:8%;height:35px;border-radius:5px;background:#ffffff35;border:1px solid #ffffff55}.gift-ribbon-v{position:absolute;top:0;bottom:0;width:17px;background:#f5d98b99}.gift-ribbon-h{position:absolute;left:0;right:0;top:58%;height:17px;background:#f5d98b99}.gift-bow{position:absolute;top:43px;width:54px;height:28px;border:7px solid #f5d98b;border-radius:50%;z-index:2}.gift-box-items{z-index:1;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:35px 12px 12px}.gift-box-item{background:#ffffffdf;color:#263238;border-radius:8px;padding:7px;font-size:12px;box-shadow:0 2px 5px #0002}.gift-preview-note{font-family:Georgia,serif;text-align:center;font-style:italic;color:#5b4b44;margin-top:8px;overflow-wrap:anywhere}@media(max-width:560px){.gift-preview{grid-template-columns:1fr}.gift-box-art{max-width:320px;width:100%;margin:auto}}
+
+.personal-card{margin:10px auto 0;max-width:270px;min-height:86px;padding:14px;border-radius:10px;text-align:center;box-shadow:0 5px 14px #0002;border:1px solid #d9c7aa;background:#fffaf0;color:#4b3b32}.personal-card.floral{background:#fff0f4;border-color:#e8bdca}.personal-card.premium{background:linear-gradient(135deg,#fff8dc,#e9d6a3);border-color:#c4a65d}.personal-card small{display:block;letter-spacing:1px;text-transform:uppercase;font-size:9px;margin-bottom:6px}.personal-name{font-family:Georgia,serif;font-size:20px;font-weight:bold;color:#72523c}.theme-label{display:inline-block;padding:4px 9px;border-radius:20px;background:#ffffffc9;color:#55443a;font-size:11px;margin:6px 0}
+</style></head><body><div class="app"><aside class="side"><div class="brand">gift<span>ora</span> ✦</div><div class="sub">GIFTING, YOUR WAY</div><nav class="nav"><button class="active" data-page="dashboard">✦ Overview</button><button data-page="products">▦ Products</button><button data-page="categories">◇ Categories</button><button data-page="suppliers">♧ Suppliers</button><button data-page="inventory">▤ Inventory</button><button data-page="finder">♡ Gift Finder</button><button data-page="builder">🎁 Gift Box Builder</button><button data-page="orders">▣ Orders</button></nav><p class="hint">Product Manager · Demo v0.1<br>Local device storage</p></aside><main class="main"><div class="top"><div><small>GIFTORA COMMERCE / WORKSPACE</small><h1 id="title">Overview</h1><span class="muted">Your gifting catalogue, made simple.</span></div><span class="demo">● DEMO DATA ONLY</span></div>
+<section id="dashboard" class="section active"><div id="stats" class="cards"></div><div class="grid2"><div class="panel"><div class="head"><h2>Quick actions</h2></div><button onclick="openProduct()">＋ Add product</button> <button class="secondary" onclick="go('finder')">♡ Test Gift Finder</button><p class="hint">Changes save in this browser on this device.</p></div><div class="panel"><div class="head"><h2>Stock attention</h2></div><div id="lowlist"></div></div></div><div class="panel"><div class="head"><h2>Recently added products</h2><button class="secondary small" onclick="go('products')">View all</button></div><div id="recent"></div></div></section>
+<section id="products" class="section"><div class="panel"><div class="head"><h2>Product catalogue</h2><button onclick="openProduct()">＋ Add product</button></div><div class="toolbar"><input id="search" placeholder="Search product or SKU" oninput="renderProducts()"><select id="catFilter" onchange="renderProducts()"><option value="">All categories</option></select><select id="statusFilter" onchange="renderProducts()"><option value="">All status</option><option>Active</option><option>Archived</option></select></div><div id="productTable" class="tablewrap"></div></div></section>
+<section id="categories" class="section"><div class="panel"><div class="head"><h2>Categories</h2><button onclick="addCategory()">＋ Add category</button></div><div id="categoryList"></div></div></section><section id="suppliers" class="section"><div class="panel"><div class="head"><h2>Suppliers</h2><button onclick="addSupplier()">＋ Add supplier</button></div><div id="supplierList"></div></div></section><section id="inventory" class="section"><div class="panel"><div class="head"><h2>Inventory overview</h2><button class="secondary" onclick="exportCSV()">Export CSV</button></div><div id="inventoryTable" class="tablewrap"></div></div></section>
+<section id="finder" class="section"><div class="panel"><div class="head"><h2>Gift Finder · Complete filter test</h2><span class="pill">12 filter groups</span></div><div class="notice">Aap jitne filters bharna chahein bhar sakte hain. Khaali filter ko ignore kiya jayega. Matching products ko score ke hisaab se dikhaya jayega, isliye ek tag miss hone par bhi relevant gifts mil sakte hain.</div><div class="formgrid">
+<div class="field"><label>1. Age</label><select id="fAge"><option value="">Any age</option><option>Kids 0–12</option><option>Teenagers 13–17</option><option>Young Adults 18–24</option><option>Adults 25–34</option><option>35–44</option><option>45–59</option><option>60+</option></select></div>
+<div class="field"><label>2. Gender</label><select id="fGender"><option value="">Any</option><option>Female</option><option>Male</option><option>Unisex / Gender-neutral</option></select></div>
+<div class="field"><label>3. Relation</label><select id="fRelation"><option value="">Any relation</option><option>Sister</option><option>Brother</option><option>Girlfriend</option><option>Boyfriend</option><option>Husband</option><option>Wife</option><option>Mother</option><option>Father</option><option>Daughter</option><option>Son</option><option>Best Friend</option><option>Friend</option><option>Parents</option><option>Grandparents</option><option>Teacher</option><option>Colleague</option><option>Boss</option><option>Cousin</option><option>In-laws</option><option>Myself</option></select></div>
+<div class="field"><label>4. Occasion</label><select id="fOccasion"><option value="">Any occasion</option><option>Birthday</option><option>Valentine’s Day</option><option>Marriage</option><option>Wedding Anniversary</option><option>Engagement</option><option>First Meeting</option><option>Proposal</option><option>Friendship Day</option><option>Mother’s Day</option><option>Father’s Day</option><option>Raksha Bandhan</option><option>Bhai Dooj</option><option>Diwali</option><option>Christmas</option><option>New Year</option><option>Graduation</option><option>Farewell</option><option>Baby Shower</option><option>Housewarming</option><option>Retirement</option><option>Just Because / Surprise</option></select></div>
+<div class="field"><label>5. Budget</label><select id="fBudget"><option value="">Any budget</option><option value="0-299">Under ₹299</option><option value="300-499">₹300–₹499</option><option value="500-999">₹500–₹999</option><option value="1000-1499">₹1,000–₹1,499</option><option value="1500-2499">₹1,500–₹2,499</option><option value="2500-4999">₹2,500–₹4,999</option><option value="5000-999999">₹5,000+</option></select></div>
+<div class="field"><label>6. Gift category</label><select id="fCategory"><option value="">Any category</option><option>Beauty & Skincare</option><option>Jewellery & Accessories</option><option>Soft Toys</option><option>Chocolates & Sweets</option><option>Perfumes</option><option>Fashion</option><option>Stationery</option><option>Home Decor</option><option>Personalised Gifts</option><option>Gadgets & Tech Accessories</option><option>Handmade Gifts</option><option>Gift Hampers & Boxes</option></select></div>
+<div class="field"><label>7. Personality / Interest</label><select id="fInterest"><option value="">Any interest</option><option>Cute & Adorable</option><option>Romantic</option><option>Stylish & Fashionable</option><option>Artistic & Creative</option><option>Book Lover</option><option>Music Lover</option><option>Gaming Lover</option><option>Travel Lover</option><option>Fitness Lover</option><option>Minimalist</option><option>Luxury Lover</option><option>Funny & Quirky</option></select></div>
+<div class="field"><label>8. Gift style</label><select id="fStyle"><option value="">Any style</option><option>Cute</option><option>Aesthetic</option><option>Romantic</option><option>Premium/Luxury</option><option>Funny</option><option>Emotional</option><option>Traditional</option><option>Handmade</option><option>Personalised</option><option>Minimal</option></select></div>
+<div class="field"><label>9. Personalisation</label><select id="fPersonal"><option value="">No preference</option><option value="yes">Personalised gift only</option><option value="no">Non-personalised</option></select></div>
+<div class="field"><label>10. Delivery preference</label><select id="fDelivery"><option value="">Any delivery</option><option>Standard</option><option>Express</option><option>Specific Date</option><option>Same-day</option></select></div>
+<div class="field"><label>11. Purpose / Mood</label><select id="fPurpose"><option value="">Any purpose</option><option>Thank You</option><option>I Love You</option><option>Sorry</option><option>Congratulations</option><option>Get Well Soon</option><option>Best Wishes</option><option>Missing You</option><option>Welcome</option><option>Just to Make Someone Smile</option></select></div>
+<div class="field"><label>12. Gift box preference</label><select id="fBox"><option value="">Any gift format</option><option>Ready-made</option><option>Build Your Own</option><option>Single Gift</option><option>Couple Gift</option><option>Group/Return Gifts</option><option>Corporate</option></select></div>
+</div>
+<div class="panel" style="margin-top:16px;background:var(--soft)">
+  <div class="head"><h2>Your gifting preference</h2><span class="pill">New · Gift giver input</span></div>
+  <p class="hint">Recipient ki pasand ke saath-saath, aap kis tarah ka gift dena chahte hain?</p>
+  <div class="formgrid">
+    <div class="field wide"><label>13. What kind of gift would you like to give? (Select multiple)</label>
+      <div class="choicegrid" id="giverTypes">
+        <label><input type="checkbox" value="Emotional"> ❤️ Emotional / memorable</label>
+        <label><input type="checkbox" value="Surprise"> 🎁 Surprise gift</label>
+        <label><input type="checkbox" value="Premium"> ✨ Premium / luxury</label>
+        <label><input type="checkbox" value="Cute"> 😊 Cute / fun</label>
+        <label><input type="checkbox" value="Useful"> 🧑‍💼 Useful / practical</label>
+        <label><input type="checkbox" value="Personalised"> 🖼️ Personalised</label>
+        <label><input type="checkbox" value="Creative"> 🎨 Creative / unique</label>
+        <label><input type="checkbox" value="Handmade"> 🌿 Natural / handmade</label>
+        <label><input type="checkbox" value="Custom Box"> 🎀 Complete custom gift box</label>
+      </div>
+    </div>
+    <div class="field"><label>14. What does the recipient already like?</label><textarea id="fLikes" placeholder="E.g. coffee, blue colour, books, minimal design..."></textarea></div>
+    <div class="field"><label>15. What should we avoid? (Dislikes)</label><textarea id="fDislikes" placeholder="E.g. strong perfume, bright colours, sweets..."></textarea></div>
+    <div class="field"><label>16. What do they already own?</label><textarea id="fOwns" placeholder="E.g. wallet, smartwatch, headphones..."></textarea></div>
+    <div class="field wide"><label>17. Your own idea, favourite colour, theme or special note</label><textarea id="fGiverNote" placeholder="E.g. I want a pastel pink box with chocolates and a personalised note..."></textarea></div>
+  </div>
+</div>
+<div id="customFinderQuestions" class="formgrid" style="margin-top:14px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="runFinder()">Find matching gifts →</button><button class="secondary" onclick="resetFinder()">Clear filters</button></div><div id="finderResults"></div><div class="panel" style="margin-top:14px"><div class="head"><h3>Saved Gift Profiles</h3><span class="pill">This browser only</span></div><div id="giftProfileHistory"></div></div></div>
+<div class="panel" style="margin-top:16px"><div class="head"><h2>Admin · Manage Gift Finder options</h2><span class="pill">Owner controls</span></div>
+<p class="hint">Yahan se existing Gift Finder questions ke options add, rename, ya temporarily disable kar sakte hain. Question labels abhi fixed hain; unhe edit karna agle development step mein hoga.</p>
+<div class="formgrid"><div class="field"><label>Question group</label><select id="finderGroup" onchange="renderFinderOptions()"><option value="fAge">Age</option><option value="fGender">Gender</option><option value="fRelation">Relation</option><option value="fOccasion">Occasion</option><option value="fCategory">Gift category</option><option value="fInterest">Personality / Interest</option><option value="fStyle">Gift style</option></select></div>
+<div class="field"><label>New option</label><input id="newFinderOption" placeholder="e.g. Plant Lover"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button onclick="addFinderOption()">＋ Add option</button><button class="secondary" onclick="restoreFinderOptions()">Restore default options</button></div>
+<div id="finderOptionList"></div>
+<div class="divider" style="margin:18px 0;border-top:1px solid var(--line)"></div>
+<div class="head"><h3>Create / manage questions</h3><span class="pill">Smart question flow</span></div>
+<div class="formgrid">
+ <div class="field wide"><label>Question label</label><input id="newQuestionLabel" placeholder="e.g. What colours do they love?"></div>
+ <div class="field"><label>Answer type</label><select id="newQuestionType"><option value="text">Short answer</option><option value="single">Single choice</option><option value="multi">Multiple choice</option></select></div>
+ <div class="field"><label>Choices (for choice questions)</label><input id="newQuestionChoices" placeholder="Blue, Pink, Black"></div><div class="field"><label>Question group</label><select id="newQuestionGroup"><option>Recipient profile</option><option>Interests & personality</option><option>Gift giver preferences</option><option>Extra details</option></select></div>
+<div class="field"><label>Show this question when</label><select id="newQuestionConditionField"><option value="">Always show</option><option value="fInterest">Interest / personality</option><option value="fRelation">Relation</option><option value="fOccasion">Occasion</option><option value="fCategory">Gift category</option><option value="fStyle">Gift style</option></select></div>
+<div class="field"><label>Selected answer must contain</label><input id="newQuestionConditionValue" placeholder="e.g. Gaming Lover"></div>
+ <div class="field"><label><input id="newQuestionRequired" type="checkbox"> Required question</label></div>
+</div>
+<div style="margin:10px 0"><button onclick="addCustomFinderQuestion()">＋ Add question</button></div>
+<div id="customQuestionList"></div></div></section><section id="orders" class="section">
+<div class="panel">
+<div class="head"><h2>Order Management</h2><span class="pill">Local demo orders</span></div>
+<div class="notice">Orders saved from the checkout demo on this browser appear here. These are not live customer orders.</div>
+<div class="toolbar">
+<input id="orderSearch" placeholder="Search order ID, name, mobile or PIN" oninput="renderOrders()">
+<select id="orderStatusFilter" onchange="renderOrders()"><option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Processing</option><option>Packed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+<input id="orderDateFilter" type="date" onchange="renderOrders()">
+</div>
+<div id="ordersStats" class="cards"></div>
+<div id="ordersTable" class="tablewrap"></div>
+<div id="orderDetail" style="margin-top:16px"></div>
+</div></section>
+<section id="builder" class="section"><div class="panel"><div class="head"><h2>Build Your Own Gift Box</h2><span class="pill">Customer journey demo</span></div><div class="notice"><b>Step 1 — Choose your budget first.</b><br>Then select products. Box size will be suggested after we know what you have chosen.</div><div class="field" style="max-width:360px"><label>1. Your gift budget</label><select id="bBudget" onchange="renderBuilder()"><option value="499">Up to ₹499</option><option value="999" selected>Up to ₹999</option><option value="1499">Up to ₹1,499</option><option value="1999">Up to ₹1,999</option><option value="2999">Up to ₹2,999</option><option value="4999">Up to ₹4,999</option><option value="999999">Custom / Flexible budget (demo)</option></select></div><div class="field" style="max-width:360px"><label>Budget rule</label><select id="bBudgetMode" onchange="renderBuilder()"><option value="strict">Stay within my budget</option><option value="flexible">A little over budget is okay</option></select></div><div class="head" style="margin-top:20px"><h2>2. Select your products</h2><small>Only active, gift-box-compatible products with stock</small></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="secondary" onclick="buildSuggestedCombo()">✨ Suggest a balanced gift combo</button><button class="secondary" onclick="clearBuilderCart()">Clear selected items</button></div><p class="hint">The suggested combo is a simple rule-based demo using active stock, product categories and your selected budget.</p><div id="builderProducts"></div><div class="result" id="builderSummary">Choose a budget and add products to continue.</div><div id="boxSizeArea" style="display:none"><div class="notice"><b>3. Now choose your box size</b><br>We suggest a size based on selected product count and weight. You can change it.</div><div class="field" style="max-width:360px"><label>Gift box size</label><select id="bSize" onchange="renderBuilderSummary()"><option value="99" data-l="18" data-w="14" data-h="8" data-max="1000">Small · 18×14×8 cm · ₹99</option><option value="149" data-l="24" data-w="18" data-h="10" data-max="2000">Medium · 24×18×10 cm · ₹149</option><option value="249" data-l="30" data-w="24" data-h="14" data-max="4000">Large · 30×24×14 cm · ₹249</option><option value="399" data-l="36" data-w="28" data-h="18" data-max="6000">Premium · 36×28×18 cm · ₹399</option></select></div><div class="field" style="max-width:360px"><label>Packaging add-on</label><select id="bPack" onchange="renderBuilderSummary()"><option value="0">Standard packaging · Included</option><option value="49">Ribbon + message card · ₹49</option><option value="99">Premium wrap + message card · ₹99</option></select></div><div class="field" style="max-width:360px"><label>Personalised message (optional)</label><input id="bMessage" maxlength="120" placeholder="Write a short message" oninput="renderBuilderSummary()"></div>
+<div class="field" style="max-width:360px"><label>Name to print on gift (optional)</label><input id="bGiftName" maxlength="40" placeholder="e.g. Aarav" oninput="renderBuilderSummary()"></div>
+<div class="field" style="max-width:360px"><label>Gift theme</label><select id="bGiftTheme" onchange="renderBuilderSummary()"><option value="minimal">Minimal & Elegant</option><option value="birthday">Birthday Celebration</option><option value="romantic">Romantic</option><option value="thankyou">Thank You</option><option value="festive">Festive</option><option value="cute">Cute & Playful</option></select></div>
+<div class="field" style="max-width:360px"><label>Message card design</label><select id="bCardDesign" onchange="renderBuilderSummary()"><option value="classic">Classic Note · Included</option><option value="floral">Floral Card · ₹29</option><option value="premium">Premium Foil Card · ₹49</option></select></div>
+<div class="field"><label><input id="bPersonalise" type="checkbox" onchange="renderBuilderSummary()"> Add personalised name print · ₹49</label></div>
+<div class="field" style="max-width:360px"><label>Gift box colour</label><select id="bBoxColor" onchange="renderBuilderSummary()"><option value="#d8b4a0">Blush Pink</option><option value="#243b53">Midnight Blue</option><option value="#b8a078">Champagne Gold</option><option value="#78927b">Sage Green</option><option value="#6e526f">Lavender</option></select></div>
+<div class="field" style="max-width:360px"><label>Ribbon style</label><select id="bRibbon" onchange="renderBuilderSummary()"><option value="cross">Classic Cross Ribbon</option><option value="bow">Top Bow</option><option value="none">No Ribbon</option></select></div>
+<div id="giftBoxVisual" class="panel" style="margin:12px 0"></div>
+<div id="boxFitStatus" class="notice" style="margin:12px 0">Choose products to estimate box compatibility.</div><div id="builderFinal"></div></div></div><div id="checkoutPanel" class="panel" style="display:none;margin-top:18px">
+<div class="head"><h2>6. Checkout Details</h2><span class="pill">Demo checkout</span></div>
+<div class="notice">Your gift box is almost ready. Add delivery details and review your order. No payment will be collected in this prototype.</div>
+<form id="checkoutForm" onsubmit="submitDemoOrder(event)">
+<div class="formgrid">
+<div class="field"><label>Full name *</label><input id="cName" required maxlength="80" autocomplete="name" placeholder="Recipient / customer name"></div>
+<div class="field"><label>Mobile number *</label><input id="cMobile" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"></div>
+<div class="field"><label>Email (optional)</label><input id="cEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field wide"><label>Address line 1 *</label><input id="cAddress1" required maxlength="150" autocomplete="address-line1" placeholder="House / flat / building, street"></div>
+<div class="field wide"><label>Address line 2 (optional)</label><input id="cAddress2" maxlength="150" autocomplete="address-line2" placeholder="Area / landmark"></div>
+<div class="field"><label>City *</label><input id="cCity" required maxlength="60" autocomplete="address-level2"></div>
+<div class="field"><label>State *</label><input id="cState" required maxlength="60" autocomplete="address-level1" value="Uttar Pradesh"></div>
+<div class="field"><label>PIN code *</label><input id="cPin" required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code"></div>
+<div class="field"><label>Preferred delivery date *</label><input id="cDeliveryDate" type="date" required></div>
+<div class="field wide"><label><input id="cTerms" type="checkbox" required> I have reviewed the gift customisation and order details. I understand this is a demo and no actual order or payment will be placed.</label></div>
+</div>
+<div id="checkoutReview" class="result" style="margin-top:14px">Your order summary will appear here.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="submit">Review & save demo order</button><button type="button" class="secondary" onclick="hideCheckout()">Back to gift box</button></div>
+</form>
+<div id="demoOrderResult"></div>
+</div>
+</section><p class="hint">Prototype only · No live orders, customer data, payments, or production database.</p></main></div>
+<div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add product</h2><button class="close" onclick="closeModal()">✕</button></div><form id="productForm"><input type="hidden" id="editId"><div class="formgrid"><div class="field"><label>Product name *</label><input id="pName" required></div><div class="field"><label>SKU *</label><input id="pSku" required></div><div class="field"><label>Category</label><select id="pCategory"></select></div><div class="field"><label>Supplier</label><select id="pSupplier"></select></div><div class="field"><label>Purchase cost ₹</label><input id="pCost" type="number" min="0" value="0"></div><div class="field"><label>Selling price ₹ *</label><input id="pPrice" type="number" min="0" required></div><div class="field"><label>MRP ₹</label><input id="pMrp" type="number" min="0"></div><div class="field"><label>Stock quantity</label><input id="pStock" type="number" min="0" value="0"></div><div class="field"><label>Minimum stock alert</label><input id="pMin" type="number" min="0" value="3"></div><div class="field"><label>Weight grams</label><input id="pWeight" type="number" min="0" value="0"></div><div class="field"><label>Product length cm</label><input id="pLength" type="number" min="0" step="0.1" placeholder="e.g. 12"></div><div class="field"><label>Product width cm</label><input id="pWidth" type="number" min="0" step="0.1" placeholder="e.g. 8"></div><div class="field"><label>Product height cm</label><input id="pHeight" type="number" min="0" step="0.1" placeholder="e.g. 4"></div><div class="field"><label>Gift style tags</label><input id="pStyle" placeholder="Aesthetic, Cute, Romantic, Practical"><small class="hint">These tags are used by Smart Gift Finder recommendations.</small></div><div class="field"><label>Finder tags (age / gender / relation / occasion / interests)</label><input id="pTags" placeholder="18–24, Female, Sister, Birthday, Book Lover, Home Decor"><small class="hint">Add matching words from Gift Finder options; separate tags with commas.</small></div><div class="field wide"><label>Description</label><textarea id="pDesc"></textarea></div><div class="field"><label><input id="pPersonal" type="checkbox"> Personalisation allowed</label></div><div class="field"><label><input id="pWrap" type="checkbox" checked> Gift wrapping available</label></div>
+<div class="field wide"><label>Product image URLs (one URL per line)</label><textarea id="pImages" placeholder="https://example.com/front.jpg&#10;https://example.com/side.jpg"></textarea><div id="imagePreview" class="hint">Image previews appear here when valid URLs are entered.</div></div>
+<div class="field wide"><label>Variants (one per line: Variant name | SKU | Price | Stock)</label><textarea id="pVariants" placeholder="Pink - 350 ml | MUG-PNK-350 | 299 | 20&#10;Blue - 350 ml | MUG-BLU-350 | 299 | 15"></textarea></div>
+<div class="field"><label><input id="pBoxCompatible" type="checkbox" checked> Can be added to Build Your Own Gift Box</label></div>
+<div class="field"><label><input id="pFragile" type="checkbox"> Fragile item</label></div>
+<div class="field wide"><label>Compatible gift box types (comma separated)</label><input id="pBoxTypes" placeholder="Small, Medium, Premium"></div></div><p style="text-align:right"><button type="button" class="secondary" onclick="closeModal()">Cancel</button> <button type="submit">Save product</button></p></form></div></div><div id="toast" class="toast"></div>
+<script>
+const seed={categories:['Gift Hampers','Jewellery & Accessories','Stationery','Self-care','Soft Toys'],suppliers:['Demo Supplier A','Demo Supplier B'],products:[{id:1,name:'Aesthetic Gift Hamper',sku:'GFT-001',category:'Gift Hampers',supplier:'Demo Supplier A',cost:420,price:799,mrp:999,stock:12,min:3,weight:650,style:['Aesthetic','Cute'],tags:['18–24','Female','Sister','Birthday'],desc:'A curated aesthetic surprise box.',personal:true,wrap:true,status:'Active',icon:'🎁'},{id:2,name:'Minimal Jewellery Gift Set',sku:'GFT-002',category:'Jewellery & Accessories',supplier:'Demo Supplier B',cost:300,price:699,mrp:899,stock:2,min:4,weight:180,style:['Aesthetic','Minimal','Premium'],tags:['18–24','Female','Sister','Birthday'],desc:'Everyday jewellery in a gift-ready set.',personal:false,wrap:true,status:'Active',icon:'💎'},{id:3,name:'Cute Stationery Box',sku:'GFT-003',category:'Stationery',supplier:'Demo Supplier A',cost:210,price:549,mrp:699,stock:18,min:5,weight:400,style:['Cute','Aesthetic'],tags:['13–17','18–24','Female','Sister','Birthday','Best Friend'],desc:'Colourful desk essentials.',personal:true,wrap:true,status:'Active',icon:'✏️'},{id:4,name:'Self-care Mini Box',sku:'GFT-004',category:'Self-care',supplier:'Demo Supplier B',cost:510,price:1099,mrp:1299,stock:0,min:3,weight:720,style:['Aesthetic','Premium'],tags:['18–24','Female','Sister','Birthday'],desc:'A relaxing self-care selection.',personal:false,wrap:true,status:'Active',icon:'🧴'}]};let db;try{db=JSON.parse(localStorage.getItem('giftora_demo_db'))||structuredClone(seed)}catch(e){db=JSON.parse(JSON.stringify(seed))}const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN');function defaultFinderOptions(){
+ const ids=['fAge','fGender','fRelation','fOccasion','fCategory','fInterest','fStyle'];
+ return Object.fromEntries(ids.map(id=>[id,[...document.querySelectorAll('#'+id+' option')].filter(o=>o.value).map(o=>({label:o.textContent,value:o.value,active:true}))]));
+}
+db.finderOptions=db.finderOptions||defaultFinderOptions();
+db.customFinderQuestions=db.customFinderQuestions||[];
+db.giftProfiles=db.giftProfiles||[];
+function syncFinderOptions(){
+ Object.entries(db.finderOptions||{}).forEach(([id,items])=>{
+  const el=$(id);if(!el)return;const first=el.options[0];el.innerHTML='';
+  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=first?.textContent||'Any';el.appendChild(placeholder);
+  items.filter(x=>x.active!==false).forEach(x=>{const o=document.createElement('option');o.value=x.value;o.textContent=x.label;el.appendChild(o)});
+ });
+}
+function renderFinderOptions(){
+ const id=$('finderGroup')?.value,items=db.finderOptions?.[id]||[];
+ $('finderOptionList').innerHTML=items.length?`<table><tr><th>OPTION</th><th>STATUS</th><th>ACTIONS</th></tr>${items.map((x,i)=>`<tr><td>${x.label}</td><td><span class="pill ${x.active===false?'off':''}">${x.active===false?'Disabled':'Active'}</span></td><td><button class="secondary small" onclick="renameFinderOption(${i})">Rename</button> <button class="secondary small" onclick="toggleFinderOption(${i})">${x.active===false?'Enable':'Disable'}</button></td></tr>`).join('')}</table>`:'<p class="hint">No options in this group yet.</p>';
+}
+function addFinderOption(){
+ const id=$('finderGroup').value,label=$('newFinderOption').value.trim();if(!label){toast('Enter an option name');return}
+ const items=db.finderOptions[id]||[];if(items.some(x=>x.label.toLowerCase()===label.toLowerCase())){toast('This option already exists');return}
+ items.push({label,value:label,active:true});db.finderOptions[id]=items;$('newFinderOption').value='';syncFinderOptions();renderFinderOptions();localStorage.setItem('giftora_demo_db',JSON.stringify(db));toast('Finder option added');
+}
+function renameFinderOption(i){
+ const id=$('finderGroup').value,x=db.finderOptions[id][i],v=prompt('Rename option',x.label);if(!v?.trim())return;
+ if(db.finderOptions[id].some((y,j)=>j!==i&&y.label.toLowerCase()===v.trim().toLowerCase())){toast('Option already exists');return}
+ x.label=v.trim();x.value=v.trim();syncFinderOptions();renderFinderOptions();localStorage.setItem('giftora_demo_db',JSON.stringify(db));toast('Finder option renamed');
+}
+function toggleFinderOption(i){
+ const id=$('finderGroup').value,items=db.finderOptions[id],active=items.filter(x=>x.active!==false).length;
+ if(items[i].active!==false&&active<=1){toast('Keep at least one active option');return}
+ items[i].active=items[i].active===false;syncFinderOptions();renderFinderOptions();localStorage.setItem('giftora_demo_db',JSON.stringify(db));toast('Finder option status updated');
+}
+function restoreFinderOptions(){
+ if(!confirm('Restore the original demo options? Your custom options in these groups will be replaced.'))return;
+ db.finderOptions=defaultFinderOptions();syncFinderOptions();renderFinderOptions();localStorage.setItem('giftora_demo_db',JSON.stringify(db));toast('Default options restored');
+}
+function renderCustomFinderQuestions(){
+ const questions=(db.customFinderQuestions||[]).filter(q=>q.enabled!==false);
+ const selected=id=>$(id)?.value||'';
+ const visible=q=>!q.conditionField||!q.conditionValue||selected(q.conditionField).toLowerCase().includes(String(q.conditionValue).toLowerCase());
+ const groups=[...new Set(questions.filter(visible).map(q=>q.group||'Extra details'))];
+ $('customFinderQuestions').innerHTML=groups.map(group=>`<div class="field wide"><h3>${escapeHTML(group)}</h3></div>`+questions.filter(q=>visible(q)&&(q.group||'Extra details')===group).map(q=>{
+  const req=q.required?' <span class="pill">Required</span>':'';
+  if(q.type==='text')return `<div class="field wide"><label>${escapeHTML(q.label)}${req}</label><input id="custom_${q.id}" placeholder="Your answer..."></div>`;
+  return `<div class="field wide"><label>${escapeHTML(q.label)}${req}</label><div class="choicegrid">${(q.choices||[]).map(c=>`<label><input type="${q.type==='multi'?'checkbox':'radio'}" name="custom_${q.id}" value="${escapeHTML(c)}"> ${escapeHTML(c)}</label>`).join('')}</div></div>`;
+ }).join('')).join('');
+ $('customQuestionList').innerHTML=(db.customFinderQuestions||[]).length?`<table><tr><th>QUESTION</th><th>GROUP</th><th>CONDITION</th><th>TYPE</th><th>REQUIRED</th><th>STATUS</th><th>ACTIONS</th></tr>${db.customFinderQuestions.map((q,i)=>`<tr><td>${escapeHTML(q.label)}</td><td>${escapeHTML(q.group||'Extra details')}</td><td>${q.conditionField?escapeHTML(q.conditionField+' contains '+q.conditionValue):'Always'}</td><td>${q.type}</td><td>${q.required?'Yes':'No'}</td><td>${q.enabled===false?'Disabled':'Active'}</td><td><button class="secondary small" onclick="editCustomFinderQuestion(${i})">Edit</button> <button class="secondary small" onclick="moveCustomFinderQuestion(${i},-1)" ${i===0?'disabled':''}>↑</button> <button class="secondary small" onclick="moveCustomFinderQuestion(${i},1)" ${i===db.customFinderQuestions.length-1?'disabled':''}>↓</button> <button class="secondary small" onclick="toggleCustomFinderQuestion(${i})">${q.enabled===false?'Enable':'Disable'}</button></td></tr>`).join('')}</table>`:'<p class="hint">No custom questions yet. Add one above to see it in the customer Gift Finder.</p>';
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addCustomFinderQuestion(){
+ const label=$('newQuestionLabel').value.trim(),type=$('newQuestionType').value,choices=$('newQuestionChoices').value.split(',').map(x=>x.trim()).filter(Boolean);
+ if(!label){toast('Enter a question');return}
+ if((type==='single'||type==='multi')&&choices.length<2){toast('Add at least two choices');return}
+ db.customFinderQuestions.push({id:'q'+Date.now(),label,type,choices:type==='text'?[]:choices,group:$('newQuestionGroup').value,conditionField:$('newQuestionConditionField').value,conditionValue:$('newQuestionConditionValue').value.trim(),required:$('newQuestionRequired').checked,enabled:true});
+ $('newQuestionLabel').value='';$('newQuestionChoices').value='';$('newQuestionConditionValue').value='';$('newQuestionConditionField').value='';$('newQuestionRequired').checked=false;
+ save();toast('Custom question added');
+}
+function editCustomFinderQuestion(i){
+ const q=db.customFinderQuestions[i],label=prompt('Question label',q.label);if(!label?.trim())return;
+ q.label=label.trim();
+ const group=prompt('Question group',q.group||'Extra details');if(group?.trim())q.group=group.trim();
+ const condition=prompt('Condition: leave blank for always; otherwise enter a Gift Finder answer (e.g. Gaming Lover)',q.conditionValue||'');
+ if(condition!==null){q.conditionValue=condition.trim();if(!q.conditionValue)q.conditionField='';else {const field=prompt('Condition field: fInterest, fRelation, fOccasion, fCategory or fStyle',q.conditionField||'fInterest');if(field&&['fInterest','fRelation','fOccasion','fCategory','fStyle'].includes(field))q.conditionField=field;}}
+ const required=confirm('Make this question required? Choose Cancel for optional.');q.required=required;
+ if(q.type!=='text'){
+  const raw=prompt('Choices, separated by commas',q.choices.join(', '));
+  if(raw!==null){const choices=raw.split(',').map(x=>x.trim()).filter(Boolean);if(choices.length<2){toast('At least two choices required; old choices retained');}else q.choices=choices;}
+ }
+ save();toast('Question updated');
+}
+function moveCustomFinderQuestion(i,dir){
+ const j=i+dir;if(j<0||j>=db.customFinderQuestions.length)return;
+ [db.customFinderQuestions[i],db.customFinderQuestions[j]]=[db.customFinderQuestions[j],db.customFinderQuestions[i]];save();
+}
+function toggleCustomFinderQuestion(i){const q=db.customFinderQuestions[i];q.enabled=q.enabled===false;save();toast('Question status updated')}
+function save(){localStorage.setItem('giftora_demo_db',JSON.stringify(db));renderAll();renderFinderOptions();renderGiftProfiles()}function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2000)}function go(page){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('title').textContent=({dashboard:'Overview',products:'Products',categories:'Categories',suppliers:'Suppliers',inventory:'Inventory',finder:'Gift Finder',builder:'Gift Box Builder',orders:'Orders'})[page];renderAll();if(page==='orders')renderOrders()}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));function renderAll(){let active=db.products.filter(p=>p.status==='Active').length,low=db.products.filter(p=>p.status==='Active'&&p.stock<=p.min).length,arch=db.products.filter(p=>p.status==='Archived').length;$('stats').innerHTML=[['Total products',db.products.length,'Across your catalogue'],['Active products',active,'Available in store'],['Low stock',low,'Needs attention'],['Archived',arch,'Hidden from store']].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong><em>${x[2]}</em></div>`).join('');let lows=db.products.filter(p=>p.status==='Active'&&p.stock<=p.min);$('lowlist').innerHTML=lows.length?lows.map(p=>`<p>⚠️ <b>${p.name}</b> · ${p.stock} left</p>`).join(''):'<span class="pill">All clear</span>';$('recent').innerHTML=db.products.slice(-3).reverse().map(p=>`<p>${p.icon} ${p.name} <b style="float:right">${money(p.price)}</b></p>`).join('');renderProducts();if($('ordersTable'))renderOrders();$('categoryList').innerHTML=db.categories.map((c,i)=>`<p>${c}<button class="danger small" style="float:right" onclick="removeCategory(${i})">Remove</button></p>`).join('');$('supplierList').innerHTML=db.suppliers.map((s,i)=>`<p>${s}<button class="danger small" style="float:right" onclick="removeSupplier(${i})">Remove</button></p>`).join('');$('inventoryTable').innerHTML=`<table><tr><th>PRODUCT</th><th>SKU</th><th>ON HAND</th><th>MINIMUM</th><th>STATUS</th><th>VALUE AT COST</th></tr>${db.products.map(p=>`<tr><td>${p.name}${(p.variants||[]).length?'<br><small>'+p.variants.map(v=>v.name+': '+v.stock).join(' · ')+'</small>':''}</td><td>${p.sku}</td><td>${p.stock}</td><td>${p.min}</td><td><span class="pill ${p.stock<=p.min?'low':''}">${p.stock===0?'Out of stock':p.stock<=p.min?'Low stock':'Healthy'}</span></td><td>${money(p.stock*p.cost)}</td></tr>`).join('')}</table>`;let old=$('catFilter').value;$('catFilter').innerHTML='<option value="">All categories</option>'+db.categories.map(c=>`<option>${c}</option>`).join('');$('catFilter').value=old;fillFormSelects();syncFinderOptions();renderFinderOptions();renderCustomFinderQuestions()}function renderProducts(){if(!$('productTable'))return;let q=($('search')?.value||'').toLowerCase(),c=$('catFilter')?.value||'',s=$('statusFilter')?.value||'',a=db.products.filter(p=>(p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q))&&(!c||p.category===c)&&(!s||p.status===s));$('productTable').innerHTML=a.length?`<table><tr><th>PRODUCT</th><th>SKU</th><th>PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr>${a.map(p=>`<tr><td><div class="prod"><div class="thumb">${p.icon||'🎁'}</div><div><b>${p.name}</b><br><small>${p.category} · ${(p.variants||[]).length} variants · ${(p.images||[]).length} images</small></div></div></td><td>${p.sku}</td><td>${money(p.price)}</td><td>${p.stock} ${p.stock<=p.min?'<span class="pill low">Low</span>':''}</td><td><span class="pill ${p.status==='Archived'?'off':''}">${p.status}</span></td><td><div class="actions"><button class="secondary small" onclick="editProduct(${p.id})">Edit</button><button class="secondary small" onclick="archiveProduct(${p.id})">${p.status==='Archived'?'Restore':'Archive'}</button></div></td></tr>`).join('')}</table>`:'<div class="empty">No matching products. Try another search or add a product.</div>'}function fillFormSelects(){$('pCategory').innerHTML=db.categories.map(c=>`<option>${c}</option>`).join('');$('pSupplier').innerHTML='<option value="">—</option>'+db.suppliers.map(s=>`<option>${s}</option>`).join('')}function openProduct(){$('productForm').reset();$('editId').value='';$('modalTitle').textContent='Add product';fillFormSelects();$('modal').classList.add('open')}function closeModal(){$('modal').classList.remove('open')}
+$('pImages').addEventListener('input',()=>{let urls=$('pImages').value.split('\n').map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x));$('imagePreview').innerHTML=urls.length?urls.slice(0,5).map(u=>`<img src="${u.replaceAll('&','&amp;').replaceAll('"','&quot;')}" alt="Product preview" style="width:58px;height:58px;object-fit:cover;border-radius:9px;margin:5px 5px 0 0" onerror="this.style.display='none'">`).join(''):'No valid image URLs entered yet.'});function editProduct(id){let p=db.products.find(x=>x.id===id);openProduct();$('modalTitle').textContent='Edit product';Object.entries({editId:p.id,pName:p.name,pSku:p.sku,pCategory:p.category,pSupplier:p.supplier,pCost:p.cost,pPrice:p.price,pMrp:p.mrp,pStock:p.stock,pMin:p.min,pWeight:p.weight,pLength:p.dimensions?.length??"",pWidth:p.dimensions?.width??"",pHeight:p.dimensions?.height??"",pStyle:p.style.join(', '),pTags:p.tags.join(', '),pDesc:p.desc,pImages:(p.images||[]).join('\n'),pVariants:(p.variants||[]).map(v=>[v.name,v.sku,v.price,v.stock].join(' | ')).join('\n'),pBoxTypes:(p.boxTypes||[]).join(', ')}).forEach(([k,v])=>$(k).value=v??'');$('pPersonal').checked=p.personal;$('pWrap').checked=p.wrap;$('pBoxCompatible').checked=p.boxCompatible!==false;$('pFragile').checked=!!p.fragile;$('pImages').dispatchEvent(new Event('input'))} $('productForm').onsubmit=e=>{e.preventDefault();let id=+$('editId').value,old=db.products.find(p=>p.id===id),p={id:id||Date.now(),name:$('pName').value.trim(),sku:$('pSku').value.trim(),category:$('pCategory').value,supplier:$('pSupplier').value,cost:+$('pCost').value,price:+$('pPrice').value,mrp:+$('pMrp').value,stock:+$('pStock').value,min:+$('pMin').value,weight:+$('pWeight').value,dimensions:{length:+$('pLength').value||0,width:+$('pWidth').value||0,height:+$('pHeight').value||0},style:$('pStyle').value.split(',').map(x=>x.trim()).filter(Boolean),tags:$('pTags').value.split(',').map(x=>x.trim()).filter(Boolean),desc:$('pDesc').value,personal:$('pPersonal').checked,wrap:$('pWrap').checked,images:$('pImages').value.split('\n').map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x)),variants:$('pVariants').value.split('\n').map(line=>{let a=line.split('|').map(x=>x.trim());return a.length>=4&&a[0]&&a[1]?{name:a[0],sku:a[1],price:Number(a[2])||0,stock:Number(a[3])||0}:null}).filter(Boolean),boxCompatible:$('pBoxCompatible').checked,fragile:$('pFragile').checked,boxTypes:$('pBoxTypes').value.split(',').map(x=>x.trim()).filter(Boolean),status:old?.status||'Active',icon:old?.icon||'🎁'};if(db.products.some(x=>x.sku.toLowerCase()===p.sku.toLowerCase()&&x.id!==p.id)){toast('SKU already exists');return}if(old)db.products=db.products.map(x=>x.id===id?p:x);else db.products.push(p);closeModal();save();toast(old?'Product updated':'Product added')};function archiveProduct(id){let p=db.products.find(x=>x.id===id);p.status=p.status==='Archived'?'Active':'Archived';save();toast('Product status updated')}function addCategory(){let x=prompt('New category name');if(x?.trim()&&!db.categories.includes(x.trim())){db.categories.push(x.trim());save()}}function removeCategory(i){if(confirm('Remove category? Existing products keep their category text.')){db.categories.splice(i,1);save()}}function addSupplier(){let x=prompt('Supplier name');if(x?.trim()&&!db.suppliers.includes(x.trim())){db.suppliers.push(x.trim());save()}}function removeSupplier(i){if(confirm('Remove supplier from list?')){db.suppliers.splice(i,1);save()}}function runFinder(){
+ const ids=['fAge','fGender','fRelation','fOccasion','fCategory','fInterest','fStyle','fDelivery','fPurpose','fBox'];
+ const chosen=ids.map(id=>[id,$(id).value]).filter(x=>x[1]);
+ const budget=$('fBudget').value;let [lo,hi]=budget?budget.split('-').map(Number):[0,Infinity];
+ const personal=$('fPersonal').value;
+ const giverTypes=[...document.querySelectorAll('#giverTypes input:checked')].map(x=>x.value);
+ const likes=$('fLikes').value.trim(),dislikes=$('fDislikes').value.trim(),owns=$('fOwns').value.trim(),giverNote=$('fGiverNote').value.trim();
+ const customAnswers=[];
+ for(const q of (db.customFinderQuestions||[]).filter(q=>q.enabled!==false&&(!q.conditionField||!q.conditionValue||($(q.conditionField)?.value||'').toLowerCase().includes(String(q.conditionValue).toLowerCase())))){
+  let value='';
+  if(q.type==='text')value=$('custom_'+q.id)?.value.trim()||'';
+  else value=[...document.querySelectorAll(`[name="custom_${q.id}"]:checked`)].map(x=>x.value).join(', ');
+  if(q.required&&!value){toast('Please answer: '+q.label);return}
+  if(value)customAnswers.push({label:q.label,value});
+ }
+ const recipientFields=['fAge','fGender','fRelation','fOccasion','fCategory','fInterest','fStyle','fPersonal','fDelivery','fPurpose','fBox'];
+ const profile={id:'GP-'+Date.now().toString(36).toUpperCase(),createdAt:new Date().toISOString(),
+  recipient:Object.fromEntries(recipientFields.map(id=>[id,$(id)?.value||''])),
+  recipientLikes:likes,recipientDislikes:dislikes,recipientAlreadyOwns:owns,
+  giver:{preferences:[...giverTypes],budget:budget||'',specialNote:giverNote},
+  additionalAnswers:customAnswers.map(x=>({label:x.label,value:x.value})),status:'Recommendations generated'};
+ db.giftProfiles=db.giftProfiles||[];db.giftProfiles.unshift(profile);db.giftProfiles=db.giftProfiles.slice(0,100);
+ localStorage.setItem('giftora_demo_db',JSON.stringify(db));
+ const words=s=>s.toLowerCase().split(/[^a-z0-9₹]+/i).map(x=>x.trim()).filter(x=>x.length>2);
+ const matches=db.products.filter(p=>p.status==='Active'&&p.price>=lo&&p.price<=hi&&(!personal||(personal==='yes'?p.personal:!p.personal))).map(p=>{
+   let score=0,matched=[],reasons=[];
+   const hay=[...(p.tags||[]),...(p.style||[]),p.category,p.name,p.desc||''].filter(Boolean).join(' ').toLowerCase();
+   const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[–—]/g,'-').replace(/[^a-z0-9]+/g,' ').trim();
+   for(const [id,val] of chosen){
+     const synonyms={
+       '18–24':['18-24','young adult'],'13–17':['13-17','teenager'],
+       'Gift Hampers & Boxes':['Gift Hampers','Gift Box','Hamper'],
+       'Jewellery & Accessories':['Jewellery','Accessories'],
+       'Premium/Luxury':['Premium','Luxury'],
+       'Personalised':['Personalized','Personalisation'],
+       'Cute & Adorable':['Cute','Adorable'],
+       'Stylish & Fashionable':['Stylish','Fashion'],
+       'Artistic & Creative':['Artistic','Creative'],
+       'Book Lover':['Books','Reading'],
+       'Music Lover':['Music'],
+       'Gaming Lover':['Gaming','Games'],
+       'Travel Lover':['Travel'],
+       'Fitness Lover':['Fitness','Sports'],
+       'Luxury Lover':['Luxury','Premium'],
+       'Funny & Quirky':['Funny','Quirky'],
+       'Home Decor':['Home Decor','Decor']
+     };
+     const candidates=[val,...(synonyms[val]||[])].map(norm).filter(Boolean);
+     const productTerms=[...(p.tags||[]),...(p.style||[]),p.category,p.name,p.desc||''].map(norm);
+     if(candidates.some(v=>productTerms.some(t=>t===v||t.includes(v)||v.includes(t)))){
+       score++;matched.push(val);reasons.push('Matches '+val+' (Admin product tags/category)');
+     }
+   }
+   if(personal){score++;matched.push(personal==='yes'?'Personalisation':'No personalisation')}
+   const styleMap={'Emotional':['Emotional','Personalised','Personalized','Couple'],'Surprise':['Surprise','Gift Hampers','Cute'],'Premium':['Premium','Luxury'],'Cute':['Cute','Fun'],'Useful':['Practical','Useful','Stationery','Home Decor'],'Personalised':['Personalised','Personalized'],'Creative':['Creative','Artistic','Unique'],'Handmade':['Handmade','Natural'],'Custom Box':['Gift Hampers','Gift Box','Gift Hampers & Boxes']};
+   giverTypes.forEach(t=>{if((styleMap[t]||[t]).some(v=>hay.includes(v.toLowerCase()))){score++;matched.push('Your choice: '+t);reasons.push('Fits your '+t+' gifting preference')}});
+   const customText=customAnswers.map(x=>x.value).join(' ');const likeWords=words(likes+' '+giverNote+' '+customText), dislikeWords=words(dislikes), ownWords=words(owns);
+   const likeHits=likeWords.filter(w=>hay.includes(w));
+   const dislikeHits=dislikeWords.filter(w=>hay.includes(w));
+   const ownHits=ownWords.filter(w=>hay.includes(w));
+   score+=likeHits.length*2;
+   if(likeHits.length)reasons.push('Matches your note: '+likeHits.join(', '));
+   if(dislikeHits.length)score-=dislikeHits.length*4;
+   if(ownHits.length)score-=ownHits.length*3;
+   return {...p,score,matched,reasons,dislikeHits,ownHits};
+ }).filter(p=>!p.dislikeHits.length&&!p.ownHits.length).sort((a,b)=>b.score-a.score||a.price-b.price);
+ const total=chosen.length+(budget?1:0)+(personal?1:0)+giverTypes.length;
+ const preferenceSummary=[...giverTypes,...(likes?['Likes noted']:[]),...(dislikes?['Dislikes to avoid']:[]),...(owns?['Already-owned items']:[]),...(giverNote?['Your special idea']:[]),...(customAnswers.length?customAnswers.map(x=>x.label+': '+x.value):[])];
+ const classifyGift=p=>{const t=[...(p.tags||[]),...(p.style||[]),p.category,p.name,p.desc||''].join(' ').toLowerCase();if(/memory|photo|personal|couple|love|emotional|heart|message/.test(t))return 'Emotional Gifts';if(/surprise|hamper|mystery|cute|quirky|fun|box/.test(t))return 'Surprise Gifts';return 'Useful Gifts'};
+ const groups=['Useful Gifts','Emotional Gifts','Surprise Gifts'];
+ const renderRec=p=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${p.icon||'🎁'} ${escapeHTML(p.name)}</b><b style="float:right">${money(p.price)}</b><div class="hint">${escapeHTML(p.category)} · ${p.score} match points · ${p.stock>0?'In stock':'Out of stock'}</div>${p.reasons.length?`<div class="hint">Why we recommend this: ${p.reasons.map(escapeHTML).join(' · ')}</div>`:'<div class="hint">Why we recommend this: A general match within your selected budget and current catalogue.</div>'}<button class="secondary small" style="margin-top:8px" onclick="addRecommendationToBox(${p.id})" ${!builderOptions(p).length||p.boxCompatible===false?'disabled':''}>＋ Add to my gift box</button></div>`;
+ $('finderResults').innerHTML=`<div class="result"><b>Gift Profile saved: ${profile.id}</b><p class="hint">Recipient preferences and gift-giver preferences are scored separately in this rule-based demo.</p><b>${matches.length} product(s) recommended</b><p class="hint">${total?`Recipient filters: ${chosen.length}. Your gifting choices: ${giverTypes.length}.`:'No structured filters selected — showing active products, ranked by any notes provided.'}</p>${preferenceSummary.length?`<p><b>Your gifting brief:</b> ${preferenceSummary.map(escapeHTML).join(' · ')}</p>`:''}<p class="hint">Recipient match points come from profile/tag matches and likes. Giver preference points are added separately. Dislikes and already-owned keyword matches are excluded where detected. This is transparent rule-based matching, not AI.</p>${matches.length?groups.map(g=>{const items=matches.filter(p=>classifyGift(p)===g);return items.length?`<h3 style="margin:14px 0 4px">${g}</h3>${items.map(renderRec).join('')}`:''}).join(''):'<p>No active products matched all preferences. Try removing a restriction, changing the budget, or adding more tagged products.</p>'}</div>`;
+}
+function addRecommendationToBox(id){
+ const p=db.products.find(x=>x.id===id);if(!p||p.status!=='Active'||p.boxCompatible===false){toast('This product is not eligible for the gift box');return}
+ const v=builderOptions(p)[0];if(!v){toast('No available stock for this product');return}
+ const price=Number(v.price)||0;const budgetOptions=[499,999,1499,1999,2999,4999];
+ if(Number($('bBudget').value)<price){const next=budgetOptions.find(x=>x>=price);$('bBudget').value=String(next||999999);}
+ builderVariantChoice[p.id]=v.sku||v.name;const key=builderKey(p,v);builderCart[key]=Math.min((builderCart[key]||0)+1,Number(v.stock)||0);
+ go('builder');renderBuilder();toast('Added to your gift box — review quantity and box size');
+}
+function renderGiftProfiles(){
+ const el=$('giftProfileHistory');if(!el)return;
+ const rows=(db.giftProfiles||[]).slice(0,12);
+ el.innerHTML=rows.length?`<div class="tablewrap"><table><tr><th>PROFILE ID</th><th>CREATED</th><th>RELATION</th><th>OCCASION</th><th>BUDGET</th><th>GIVER CHOICES</th></tr>${rows.map(p=>`<tr><td>${escapeHTML(p.id)}</td><td>${new Date(p.createdAt).toLocaleString()}</td><td>${escapeHTML(p.recipient?.fRelation||'—')}</td><td>${escapeHTML(p.recipient?.fOccasion||'—')}</td><td>${escapeHTML(p.giver?.budget||'—')}</td><td>${escapeHTML((p.giver?.preferences||[]).join(', ')||'—')}</td></tr>`).join('')}</table></div><p class="hint">Latest 12 profiles shown. Local demo storage only; no server or customer accounts are connected.</p>`:'<p class="hint">No Gift Profiles saved yet. Complete Gift Finder and select Find matching gifts.</p>';
+}
+['fInterest','fRelation','fOccasion','fCategory','fStyle'].forEach(id=>$(id)?.addEventListener('change',renderCustomFinderQuestions));renderGiftProfiles();
+function resetFinder(){['fAge','fGender','fRelation','fOccasion','fBudget','fCategory','fInterest','fStyle','fPersonal','fDelivery','fPurpose','fBox','fLikes','fDislikes','fOwns','fGiverNote'].forEach(id=>$(id).value='');document.querySelectorAll('#giverTypes input').forEach(x=>x.checked=false);document.querySelectorAll('#customFinderQuestions input').forEach(x=>{if(x.type==='checkbox'||x.type==='radio')x.checked=false;else x.value=''});$('finderResults').innerHTML=''}
+function exportCSV(){let rows=[['Name','SKU','Category','Price','Stock','Status'],...db.products.map(p=>[p.name,p.sku,p.category,p.price,p.stock,p.status])],csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='giftora-demo-inventory.csv';a.click();URL.revokeObjectURL(a.href)}
+
+let builderCart={};
+let builderVariantChoice={};
+function builderOptions(p){
+  const defined=p.variants||[];
+  if(defined.length) return defined.filter(v=>v&&v.name&&Number(v.stock)>0);
+  return [{name:'Standard',sku:p.sku,price:Number(p.price)||0,stock:Number(p.stock)||0,standard:true}].filter(v=>v.stock>0);
+}
+function builderVariant(p){
+  const opts=builderOptions(p),chosen=builderVariantChoice[p.id];
+  return opts.find(v=>v.sku===chosen)||opts[0]||null;
+}
+function builderKey(p,v){return String(p.id)+'::'+String(v.sku||v.name)}
+function renderBuilder(){
+  const budget=Number($('bBudget').value),mode=$('bBudgetMode')?.value||'strict';
+  const items=db.products.filter(p=>p.status==='Active'&&p.boxCompatible!==false&&builderOptions(p).length>0&&
+    (mode==='flexible'||builderOptions(p).some(v=>Number(v.price)<=budget)));
+  // Drop cart lines whose variant was removed, archived, or is no longer in stock.
+  Object.keys(builderCart).forEach(key=>{
+    const [pid,sku]=key.split('::'),p=db.products.find(x=>String(x.id)===pid);
+    const v=p&&builderOptions(p).find(x=>String(x.sku||x.name)===sku);
+    if(!v||p.status!=='Active'||p.boxCompatible===false)delete builderCart[key];
+    else builderCart[key]=Math.min(Number(builderCart[key])||0,Number(v.stock)||0);
+    if(!builderCart[key])delete builderCart[key];
+  });
+  $('builderProducts').innerHTML=items.length?`<div class="tablewrap"><table><tr><th>PRODUCT / VARIANT</th><th>PRICE</th><th>AVAILABLE</th><th>QUANTITY</th></tr>${items.map(p=>{
+    const opts=builderOptions(p),v=builderVariant(p),key=v?builderKey(p,v):'',q=builderCart[key]||0;
+    return `<tr><td>${p.icon||'🎁'} <b>${p.name}</b><br><small>${p.category}</small>${opts.length>1?`<br><select aria-label="Choose variant for ${p.name}" onchange="chooseBuilderVariant(${p.id},this.value)" style="margin-top:7px;max-width:190px">${opts.map(o=>`<option value="${String(o.sku||o.name).replaceAll('&','&amp;').replaceAll('"','&quot;')}" ${v&&o.sku===v.sku?'selected':''}>${o.name}</option>`).join('')}</select>`:`<br><small>Variant: ${v?.name||'Standard'}</small>`}</td><td>${v?money(v.price):'—'}</td><td>${v?v.stock:0}</td><td><input aria-label="Quantity for ${p.name}" type="number" min="0" max="${v?.stock||0}" value="${q}" style="width:76px" ${!v?'disabled':''} onchange="setBuilderQty(${p.id},this.value)"></td></tr>`;
+  }).join('')}</table></div>`:'<div class="empty">No eligible products in this budget yet. Add stock or increase the budget.</div>';
+  $('boxSizeArea').style.display=Object.values(builderCart).some(q=>q>0)?'block':'none';
+  renderBuilderSummary();
+}
+function clearBuilderCart(){builderCart={};$('bSize').dataset.touched='';renderBuilder();toast('Gift box selection cleared')}
+function buildSuggestedCombo(){
+ const budget=Number($('bBudget').value),mode=$('bBudgetMode')?.value||'strict';
+ // Keep at least the smallest box charge aside when building a strict-budget combo.
+ const allowance=mode==='strict'?Math.max(0,budget-99):budget;
+ const candidates=db.products.filter(p=>p.status==='Active'&&p.boxCompatible!==false&&builderOptions(p).length>0)
+  .map(p=>({p,v:builderOptions(p).slice().sort((a,b)=>Number(a.price)-Number(b.price))[0]}))
+  .filter(x=>x.v&&Number(x.v.price)>0)
+  .sort((a,b)=>Number(a.v.price)-Number(b.v.price));
+ const chosen=[],usedCategories=new Set();let total=0;
+ // Prefer category variety, then fill remaining budget with additional distinct items.
+ for(const x of candidates){
+  const cat=x.p.category||'Other';
+  if(usedCategories.has(cat)||total+Number(x.v.price)>allowance)continue;
+  chosen.push(x);usedCategories.add(cat);total+=Number(x.v.price);
+  if(chosen.length>=3)break;
+ }
+ if(chosen.length<2){
+  toast('Not enough eligible products within this budget. Try a higher budget or add active stock.');return;
+ }
+ builderCart={};
+ chosen.forEach(({p,v})=>{builderVariantChoice[p.id]=v.sku||v.name;builderCart[builderKey(p,v)]=1});
+ $('bSize').dataset.touched='';
+ renderBuilder();
+ const rows=chosen.map(x=>x.p.name).join(', ');
+ toast('Suggested combo added: '+rows);
+}
+function chooseBuilderVariant(id,sku){
+  const p=db.products.find(x=>x.id===id);if(!p)return;
+  const v=builderOptions(p).find(x=>String(x.sku||x.name)===String(sku));
+  if(!v)return;
+  builderVariantChoice[id]=v.sku||v.name;
+  renderBuilder();
+}
+function setBuilderQty(id,value){
+  const p=db.products.find(x=>x.id===id),v=p&&builderVariant(p);if(!p||!v)return;
+  const key=builderKey(p,v),q=Math.max(0,Math.min(Number(v.stock)||0,Math.floor(Number(value)||0)));
+  if(q)builderCart[key]=q;else delete builderCart[key];
+  renderBuilder();
+}
+function estimateBoxFit(rows,boxValue){
+ const sel=$('bSize')?.selectedOptions?.[0];
+ if(!sel||!rows.length)return {level:'info',text:'Choose products to estimate box compatibility.'};
+ const box=[Number(sel.dataset.l),Number(sel.dataset.w),Number(sel.dataset.h)].sort((a,b)=>a-b);
+ const maxWeight=Number(sel.dataset.max)||0;
+ const totalWeight=rows.reduce((a,x)=>a+(Number(x.p.weight)||0)*x.q,0);
+ const missing=rows.filter(x=>!(Number(x.p.dimensions?.length)>0&&Number(x.p.dimensions?.width)>0&&Number(x.p.dimensions?.height)>0));
+ const oversized=[];
+ rows.forEach(x=>{
+   const d=[Number(x.p.dimensions?.length),Number(x.p.dimensions?.width),Number(x.p.dimensions?.height)].sort((a,b)=>a-b);
+   if(d.every(n=>n>0)&&d.some((n,i)=>n>box[i]))oversized.push(x.p.name);
+ });
+ if(totalWeight>maxWeight)return {level:'bad',text:`Weight limit exceeded: selected products weigh ${totalWeight} g, while this box is rated for ${maxWeight} g. Choose a larger box or reduce quantities.`};
+ if(oversized.length)return {level:'bad',text:`These product dimensions exceed this box in at least one orientation: ${oversized.join(', ')}. Choose a larger box or review dimensions.`};
+ if(missing.length)return {level:'warn',text:`Estimated check only: dimensions are missing for ${missing.map(x=>x.p.name).join(', ')}. Add L×W×H in Product Manager to check whether each item can fit. Weight check: ${totalWeight}/${maxWeight} g.`};
+ return {level:'good',text:`Estimated per-item fit: dimensions fit within this box and total weight is ${totalWeight}/${maxWeight} g. This is not a full packing/stacking simulation; multiple items may still need a larger box.`};
+}
+function renderGiftBoxVisual(rows,total){
+ const host=$('giftBoxVisual');if(!host)return;
+ if(!rows.length){host.innerHTML='<b>5. Your 2D Gift Box Preview</b><p class="hint">Add products to see your gift box come together.</p>';return}
+ const color=$('bBoxColor')?.value||'#d8b4a0',ribbon=$('bRibbon')?.value||'cross',
+ message=$('bMessage')?.value?.trim()||'Made with love',giftName=$('bGiftName')?.value?.trim()||'',
+ card=$('bCardDesign')?.value||'classic',theme=$('bGiftTheme')?.selectedOptions?.[0]?.text||'Minimal & Elegant';
+ const chips=rows.slice(0,8).map(x=>`<span class="gift-box-item">${escapeHTML(x.p.icon||'🎁')} ${escapeHTML(x.p.name)}</span>`).join('');
+ const cardClass=card==='floral'?'floral':card==='premium'?'premium':'';
+ host.innerHTML=`<b>5. Your Personalised Gift Box Preview</b><div class="gift-preview"><div><div class="gift-box-art" style="--giftbox:${color}"><div class="gift-box-lid"></div>${ribbon==='cross'?'<div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div>':''}${ribbon==='bow'?'<div class="gift-bow"></div>':''}<div class="gift-box-items">${chips}</div></div><div class="theme-label">${escapeHTML(theme)}</div><div class="personal-card ${cardClass}"><small>${giftName?'A gift for':'A little note'}</small>${giftName?`<div class="personal-name">${escapeHTML(giftName)}</div>`:''}<div>${escapeHTML(message)}</div></div></div><div><b>Inside your box</b><ul>${rows.map(x=>`<li>${escapeHTML(x.p.name)} × ${x.q}</li>`).join('')}</ul><p><b>Estimated total: ${money(total)}</b></p><small class="hint">Illustrative 2D design preview. Printed colours, materials and physical placement may differ.</small></div></div>`;
+}
+function renderBuilderSummary(){
+  let rows=Object.entries(builderCart).map(([key,q])=>{
+    const [id,sku]=key.split('::'),p=db.products.find(x=>String(x.id)===id);
+    const v=p&&builderOptions(p).find(x=>String(x.sku||x.name)===sku);
+    return p&&v?{p,v,q:Math.min(Number(q)||0,Number(v.stock)||0)}:null;
+  }).filter(x=>x&&x.q>0);
+  let productTotal=rows.reduce((a,x)=>a+x.v.price*x.q,0),qty=rows.reduce((a,x)=>a+x.q,0),
+    weight=rows.reduce((a,x)=>a+(x.p.weight||0)*x.q,0),budget=Number($('bBudget').value),
+    remaining=budget-productTotal,box=Number($('bSize')?.value||0),pack=Number($('bPack')?.value||0),
+    namePrint=$('bPersonalise')?.checked?49:0,cardCharge=({classic:0,floral:29,premium:49}[$('bCardDesign')?.value||'classic']||0),
+    personalTotal=namePrint+cardCharge,mode=$('bBudgetMode')?.value||'strict';
+  const fit=estimateBoxFit(rows,box);const fitEl=$('boxFitStatus');if(fitEl){fitEl.textContent=fit.text;fitEl.style.borderLeft='4px solid '+(fit.level==='bad'?'#bd405c':fit.level==='warn'?'#d59b28':fit.level==='good'?'#21845f':'#8b93a1');}
+  $('builderSummary').innerHTML=rows.length?`<b>Selected items: ${qty}</b><br>${rows.map(x=>`${x.p.name} — ${x.v.name} × ${x.q} — ${money(x.v.price*x.q)}`).join('<br>')}<hr><b>Products total: ${money(productTotal)}</b><br>Product-only budget remaining: <b style="color:${remaining<0?'#bd405c':'#21845f'}">${money(remaining)}</b>${remaining<0?(mode==='strict'?'<br><b>Budget limit reached. Reduce quantities or select a higher budget.</b>':'<br><b>Flexible budget: you are '+money(Math.abs(remaining))+' over your selected budget.</b>'):''}<br>Approx. packed product weight: ${weight.toLocaleString('en-IN')} g`:'Choose products above to see your running total.';
+  if(rows.length){
+    let suggested=qty<=2&&weight<700?'99':qty<=4&&weight<1800?'149':qty<=7&&weight<3500?'249':'399';
+    if(!$('bSize').dataset.touched)$('bSize').value=suggested;
+    $('builderFinal').innerHTML=`<div class="result"><b>4. Your gift box estimate</b><br>Products: ${money(productTotal)}<br>Box: ${money(box)}<br>Packaging: ${money(pack)}<br>Personalisation: ${money(personalTotal)}<br>Personalised message: ${$('bMessage')?.value?.trim()||'—'}<hr><strong style="font-size:20px">Estimated total: ${money(productTotal+box+pack)}</strong><br><b style="color:${productTotal+box+pack+personalTotal>budget?'#bd405c':'#21845f'}">${productTotal+box+pack>budget?`Total is ${money(productTotal+box+pack+personalTotal-budget)} over your selected budget.`:`Within your selected budget · ${money(budget-productTotal-box-pack-personalTotal)} remaining.`}</b><p class="hint">Budget check includes products, box and packaging. Delivery charges and taxes are not included. Variant stock is checked in this browser demo; it is not a live inventory reservation.</p><button onclick="saveGiftBoxDraft()">Save gift box draft</button> <button onclick="showCheckout()">Continue to checkout →</button></div>`;
+  } else $('builderFinal').innerHTML='';
+  renderGiftBoxVisual(rows,productTotal+box+pack+personalTotal);
+}
+function getDemoOrders(){try{return JSON.parse(localStorage.getItem('giftora_demo_orders')||'[]')}catch(e){return []}}
+function saveDemoOrders(list){localStorage.setItem('giftora_demo_orders',JSON.stringify(list))}
+function renderOrders(){
+ const all=getDemoOrders(),q=($('orderSearch')?.value||'').trim().toLowerCase(),st=$('orderStatusFilter')?.value||'',day=$('orderDateFilter')?.value||'';
+ const filtered=all.filter(o=>{const c=o.customer||{},hay=[o.id,c.name,c.mobile,c.pin].join(' ').toLowerCase(),created=(o.createdAt||'').slice(0,10);return (!q||hay.includes(q))&&(!st||o.status===st)&&(!day||created===day)});
+ const counts=['New','Confirmed','Processing','Packed','Shipped','Delivered'].map(s=>[s,all.filter(o=>o.status===s).length]);
+ if($('ordersStats'))$('ordersStats').innerHTML=[['All orders',all.length,'Saved in this browser'],...counts.map(x=>[x[0],x[1],'Current status'])].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong><em>${x[2]}</em></div>`).join('');
+ const host=$('ordersTable');if(!host)return;
+ host.innerHTML=filtered.length?`<table><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th><th>ACTION</th></tr>${filtered.slice().reverse().map(o=>`<tr><td><b>${escapeHTML(o.id)}</b></td><td>${escapeHTML(o.customer?.name||'—')}<br><small>${escapeHTML(o.customer?.mobile||'')}</small></td><td>${new Date(o.createdAt).toLocaleDateString('en-IN')}</td><td>${money(o.giftBox?.total||0)}</td><td><span class="pill">${escapeHTML(o.status||'New')}</span></td><td><button class="small secondary" onclick="viewDemoOrder('${escapeHTML(o.id)}')">View</button></td></tr>`).join('')}</table>`:'<div class="empty">No matching demo orders yet. Complete the checkout flow to create one.</div>';
+}
+function viewDemoOrder(id){
+ const o=getDemoOrders().find(x=>x.id===id);if(!o)return;
+ const c=o.customer||{},g=o.giftBox||{},history=o.statusHistory||[];
+ $('orderDetail').innerHTML=`<div class="panel"><div class="head"><h2>Order ${escapeHTML(o.id)}</h2><span class="pill">${escapeHTML(o.status||'New')}</span></div>
+ <div class="grid2"><div><b>Customer</b><p>${escapeHTML(c.name||'')}<br>${escapeHTML(c.mobile||'')}<br>${escapeHTML(c.email||'')}</p></div><div><b>Delivery address</b><p>${escapeHTML([c.address1,c.address2,c.city,c.state,c.pin].filter(Boolean).join(', '))}</p><b>Preferred date:</b> ${escapeHTML(c.deliveryDate||'—')}</div></div>
+ <h3>Gift box snapshot</h3><ul>${(g.rows||[]).map(x=>`<li>${escapeHTML(x.name)} — ${escapeHTML(x.variant)} × ${x.quantity} · ${money(x.unitPrice*x.quantity)}</li>`).join('')}</ul>
+ <p>Products ${money(g.products)} · Box ${money(g.box)} · Packaging ${money(g.pack)} · Personalisation ${money((g.namePrint||0)+(g.card||0))}</p><h3>Total: ${money(g.total||0)}</h3>
+ <div class="field" style="max-width:320px"><label>Update order status</label><select id="detailStatus">${['New','Confirmed','Processing','Packed','Shipped','Delivered','Cancelled'].map(s=>`<option ${s===(o.status||'New')?'selected':''}>${s}</option>`).join('')}</select></div>
+ <button onclick="updateDemoOrderStatus('${escapeHTML(o.id)}')">Save status</button>
+ <h3>Status history</h3><ul>${history.map(x=>`<li>${escapeHTML(x.status)} — ${new Date(x.at).toLocaleString('en-IN')}</li>`).join('')||'<li>No history recorded</li>'}</ul>
+ <p class="hint">This order is stored only in this browser. Status changes do not notify customers or trigger shipping.</p></div>`;
+}
+function updateDemoOrderStatus(id){
+ const list=getDemoOrders(),o=list.find(x=>x.id===id);if(!o)return;
+ const next=$('detailStatus').value;if(next!==o.status){o.status=next;o.statusHistory=o.statusHistory||[];o.statusHistory.push({status:next,at:new Date().toISOString()});saveDemoOrders(list);renderOrders();viewDemoOrder(id);toast('Demo order status updated')}
+}
+function currentGiftBoxSnapshot(){
+ const rows=Object.entries(builderCart).map(([key,q])=>{const [id,sku]=key.split('::'),p=db.products.find(x=>String(x.id)===id),v=p&&builderOptions(p).find(x=>String(x.sku||x.name)===sku);return p&&v?{id:p.id,name:p.name,sku:v.sku||v.name,variant:v.name,quantity:Math.min(Number(q)||0,Number(v.stock)||0),unitPrice:Number(v.price)||0}:null}).filter(x=>x&&x.quantity>0);
+ const products=rows.reduce((s,x)=>s+x.quantity*x.unitPrice,0),box=Number($('bSize')?.value||0),pack=Number($('bPack')?.value||0),
+ namePrint=$('bPersonalise')?.checked?49:0,card=({classic:0,floral:29,premium:49}[$('bCardDesign')?.value||'classic']||0);
+ return {rows,products,box,pack,namePrint,card,total:products+box+pack+namePrint+card,budget:Number($('bBudget')?.value||0),
+ boxColor:$('bBoxColor')?.value||'',ribbon:$('bRibbon')?.value||'',theme:$('bGiftTheme')?.value||'',
+ giftName:$('bGiftName')?.value?.trim()||'',message:$('bMessage')?.value?.trim()||'',cardDesign:$('bCardDesign')?.value||'classic'};
+}
+function showCheckout(){
+ const snap=currentGiftBoxSnapshot();
+ if(!snap.rows.length){toast('Please add at least one product first');return}
+ const fit=estimateBoxFit(Object.entries(builderCart).map(([key,q])=>{const [id,sku]=key.split('::'),p=db.products.find(x=>String(x.id)===id),v=p&&builderOptions(p).find(x=>String(x.sku||x.name)===sku);return p&&v?{p,v,q}:null}).filter(Boolean),snap.box);
+ if(fit.level==='bad'){toast('Please fix the box compatibility issue before checkout');return}
+ $('checkoutPanel').style.display='block';
+ const date=$('cDeliveryDate');if(date&&!date.min){const d=new Date();d.setDate(d.getDate()+3);date.min=d.toISOString().slice(0,10)}
+ renderCheckoutReview();$('checkoutPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function hideCheckout(){$('checkoutPanel').style.display='none'}
+function renderCheckoutReview(){
+ const s=currentGiftBoxSnapshot(),host=$('checkoutReview');if(!host)return;
+ host.innerHTML=`<b>Order review — demo estimate</b><ul>${s.rows.map(x=>`<li>${escapeHTML(x.name)} · ${escapeHTML(x.variant)} × ${x.quantity} — ${money(x.unitPrice*x.quantity)}</li>`).join('')}</ul><hr>Products: ${money(s.products)}<br>Gift box: ${money(s.box)}<br>Packaging: ${money(s.pack)}<br>Name printing: ${money(s.namePrint)}<br>Card design: ${money(s.card)}<hr><strong>Estimated total: ${money(s.total)}</strong><p class="hint">Delivery charges, taxes and PIN-code serviceability are not verified in this demo.</p>`;
+}
+function submitDemoOrder(event){
+ event.preventDefault();
+ if(!$('checkoutForm').reportValidity())return;
+ const s=currentGiftBoxSnapshot();
+ if(!s.rows.length){toast('Your gift box is empty');return}
+ if(s.total>s.budget&&$('bBudgetMode').value==='strict'){toast('Your total is above budget. Adjust your gift box or select flexible budget.');return}
+ const order={id:'GFT-DEMO-'+Date.now().toString().slice(-8),createdAt:new Date().toISOString(),status:'New',statusHistory:[{status:'New',at:new Date().toISOString()}],customer:{name:$('cName').value.trim(),mobile:$('cMobile').value.trim(),email:$('cEmail').value.trim(),address1:$('cAddress1').value.trim(),address2:$('cAddress2').value.trim(),city:$('cCity').value.trim(),state:$('cState').value.trim(),pin:$('cPin').value.trim(),deliveryDate:$('cDeliveryDate').value},giftBox:s};
+ const saved=JSON.parse(localStorage.getItem('giftora_demo_orders')||'[]');saved.push(order);localStorage.setItem('giftora_demo_orders',JSON.stringify(saved));
+ $('demoOrderResult').innerHTML=`<div class="result" style="margin-top:14px"><b>Demo order review saved</b><p>Reference: <b>${escapeHTML(order.id)}</b></p><p>Status: Demo order saved · No payment taken · No courier booking.</p></div>`;
+ toast('Demo order review saved in this browser');
+}
+function saveGiftBoxDraft(){
+ const rows=Object.entries(builderCart).map(([key,q])=>{const [id,sku]=key.split('::'),p=db.products.find(x=>String(x.id)===id),v=p&&builderOptions(p).find(x=>String(x.sku||x.name)===sku);return p&&v?{p,v,q}:null}).filter(Boolean);
+ const fit=estimateBoxFit(rows,Number($('bSize').value));
+ if(fit.level==='bad'){toast('Box compatibility issue: please fix it before saving');return}
+ toast(fit.level==='warn'?'Draft saved with dimensions warning':'Gift box draft saved in this demo');
+}
+$('bSize')?.addEventListener('change',()=>{$('bSize').dataset.touched='1'});
+renderAll();renderBuilder();
+</script></body></html>
