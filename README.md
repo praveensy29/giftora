@@ -36,4 +36,4 @@ Please read [SECURITY.md](SECURITY.md). Never commit credentials, API keys, toke
 
 ## License
 
-A license has not yet been selected. Until a license is added, the default copyright rules apply; public visibility does not automatically grant permission to reuse, modify, or distribute this code.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for the full license text.
