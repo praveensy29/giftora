@@ -1,0 +1,55 @@
+# Giftora — Project Status and Roadmap
+
+Last updated: 2026-12-25
+
+## Vision
+
+Giftora aims to make personalized gifting easier through guided discovery and a customizable gift-box building experience. The long-term direction is a clear, visual shopping journey where customers can explore gift ideas and build a box around their occasion and budget.
+
+## What is in this repository today
+
+- A standalone Product Manager demo in `index.html`.
+- A README describing the current demo and its limitations.
+- Contribution and security guidance.
+
+The current demo is not a complete e-commerce application. It uses browser-local storage and has no production authentication, database, payment processing, order fulfilment, or live inventory integration.
+
+## Roadmap
+
+### Phase 1 — Public project foundation
+- [x] Publish the initial demo source.
+- [x] Document the current project limitations.
+- [x] Add contribution and security guidance.
+- [ ] Select and add an open-source license after the project owner confirms the intended reuse rights.
+- [ ] Add screenshots and a clear setup guide.
+
+### Phase 2 — Product and UX foundation
+- [ ] Define customer journeys for gift discovery and gift-box building.
+- [ ] Define catalog, product options, pricing, and stock data models.
+- [ ] Design transparent budget and charge breakdowns.
+- [ ] Define responsive accessibility and usability requirements.
+
+### Phase 3 — Application architecture
+- [ ] Choose and document the frontend architecture.
+- [ ] Define backend, database, authentication, and storage boundaries.
+- [ ] Add environment-variable examples without real secrets.
+- [ ] Add automated tests and continuous integration.
+
+### Phase 4 — Commerce workflows
+- [ ] Build catalog and product management.
+- [ ] Build gift finder and custom gift-box builder.
+- [ ] Add cart, prepaid checkout, and order management.
+- [ ] Add inventory, fulfilment, and customer notifications.
+- [ ] Add operational monitoring and security review.
+
+## Project principles
+
+- Show the complete price and avoid hidden charges.
+- Treat customer and payment data as sensitive.
+- Keep the interface visual, simple, and mobile-friendly.
+- Clearly label demo functionality until it is production-ready.
+- Do not claim integrations or features that have not been implemented and tested.
+
+## How to help
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) before opening a pull request.
