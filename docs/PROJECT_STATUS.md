@@ -24,9 +24,9 @@ The current demo is not a complete e-commerce application. It uses browser-local
 - [ ] Add screenshots and a clear setup guide.
 
 ### Phase 2 — Product and UX foundation
-- [ ] Define customer journeys for gift discovery and gift-box building.
-- [ ] Define catalog, product options, pricing, and stock data models.
-- [ ] Design transparent budget and charge breakdowns.
+- [x] Define initial customer journeys for gift discovery and gift-box building.
+- [x] Draft the initial catalogue, product options, pricing, and stock data model.
+- [x] Document transparent budget and charge breakdown requirements.
 - [ ] Define responsive accessibility and usability requirements.
 
 ### Phase 3 — Application architecture
