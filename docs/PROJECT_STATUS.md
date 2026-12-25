@@ -21,7 +21,7 @@ The current demo is not a complete e-commerce application. It uses browser-local
 - [x] Document the current project limitations.
 - [x] Add contribution and security guidance.
 - [x] Select and add the MIT open-source license.
-- [ ] Add screenshots and a clear setup guide.
+- [ ] Add screenshots and a clear setup guide.\n- [x] Add a manual quality checklist for the current demo.
 
 ### Phase 2 — Product and UX foundation
 - [x] Define initial customer journeys for gift discovery and gift-box building.
@@ -33,7 +33,7 @@ The current demo is not a complete e-commerce application. It uses browser-local
 - [ ] Choose and document the production frontend architecture (the current demo remains a standalone HTML file).
 - [ ] Define backend, database, authentication, and storage boundaries.
 - [ ] Add environment-variable examples without real secrets.
-- [ ] Add automated tests and continuous integration.
+- [ ] Add automated tests and continuous integration (manual QA checklist drafted; automation remains pending).
 
 ### Phase 4 — Commerce workflows
 - [ ] Build catalog and product management.
