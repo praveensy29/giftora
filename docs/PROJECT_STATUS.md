@@ -8,7 +8,7 @@ Giftora aims to make personalized gifting easier through guided discovery and a 
 
 ## What is in this repository today
 
-- A standalone Product Manager demo in `index.html`.
+- A standalone Product Manager demo in `index.html`.\n- A customer-facing storefront prototype in `storefront.html`, using clearly labelled illustrative sample products.
 - A README describing the current demo and its limitations.
 - Contribution and security guidance.
 
@@ -33,7 +33,7 @@ The current demo is not a complete e-commerce application. It uses browser-local
 - [ ] Choose and document the production frontend architecture (the current demo remains a standalone HTML file).
 - [ ] Define backend, database, authentication, and storage boundaries.
 - [ ] Add environment-variable examples without real secrets.
-- [ ] Add automated tests and continuous integration (manual QA checklist drafted; automation remains pending).
+- [x] Add lightweight automated smoke tests and GitHub Actions CI for the current demo.
 
 ### Phase 4 — Commerce workflows
 - [ ] Build catalog and product management.
